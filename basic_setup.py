@@ -29,6 +29,9 @@ ship = pygame.image.load(os.path.join("images", "ship.png"))
 ship_x = WIDTH / 2 -50
 ship_y = HEIGHT / 2 -50
 ship_angle=0
+ship_is_rotating= False
+left_key= False
+right_key= False
 
 #creacion de funcion de rotacion de la nave
 def rot_center(image, angle):
@@ -51,10 +54,31 @@ def draw(canvas):
     canvas.blit(rot_center(ship,ship_angle), (ship_x,ship_y))
     
 def handle_input():
+    global ship_angle, ship_is_rotating, left_key, right_key
     for event in pygame.event.get():
         if event.type == QUIT:
             pygame.quit()
             sys.exit()
+        elif event.type == KEYDOWN:
+            if event.key == K_LEFT:
+                ship_is_rotating= True
+                left_key= True
+            elif event.key == K_RIGHT:
+                ship_is_rotating= True
+                right_key= True
+        elif event.type == KEYUP:
+            if event.key == K_LEFT:
+                left_key= False
+                ship_is_rotating= False
+            elif event.key == K_RIGHT:
+                ship_is_rotating= False
+                right_key= False
+                
+    if ship_is_rotating and right_key:
+        ship_angle= ship_angle - 10
+    elif ship_is_rotating and left_key:
+        ship_angle= ship_angle + 10
+
 
 def update_screen():
     pygame.display.update()
