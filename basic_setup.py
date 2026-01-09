@@ -24,6 +24,20 @@ pygame.display.set_caption("Asteroids Jax")
 #cargado de imagenes
 bg = pygame.image.load(os.path.join("images", "bg.jpg"))
 debris = pygame.image.load(os.path.join("images", "debris2_brown.png"))
+ship = pygame.image.load(os.path.join("images", "ship.png"))
+
+ship_x = WIDTH / 2 -50
+ship_y = HEIGHT / 2 -50
+ship_angle=0
+
+#creacion de funcion de rotacion de la nave
+def rot_center(image, angle):
+    ori_rect = image.get_rect()
+    rot_image = pygame.transform.rotate(image, angle)
+    rot_rect = ori_rect.copy()
+    rot_rect.center = rot_image.get_rect().center
+    rot_image = rot_image.subsurface(rot_rect).copy()
+    return rot_image
 
 #crear la funcion deljuego 
 def draw(canvas):
@@ -33,6 +47,8 @@ def draw(canvas):
     canvas.blit(debris,(time*.3,0))
     canvas.blit(debris,(time*.3- WIDTH,0))
     time += 1
+    #Dibujar la nave
+    canvas.blit(rot_center(ship,ship_angle), (ship_x,ship_y))
     
 def handle_input():
     for event in pygame.event.get():
