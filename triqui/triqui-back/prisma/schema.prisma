@@ -1,0 +1,57 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model Match {
+  id             String   @id @default(cuid())
+  code           String   @unique
+  status         String   @default("WAITING") // Using String instead of enum
+  winnerPlayerId String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  players Player[]
+  games   Game[]
+}
+
+model Player {
+  id        String @id @default(cuid())
+  matchId   String
+  name      String?
+  symbol    String // Using String instead of enum (X or O)
+  gamesWon  Int    @default(0)
+  createdAt DateTime @default(now())
+
+  match Match @relation(fields: [matchId], references: [id])
+  moves Move[]
+}
+
+model Game {
+  id               String   @id @default(cuid())
+  matchId          String
+  gameNumber       Int
+  status           String   @default("PLAYING") // Using String instead of enum
+  board            String   // Using String to store JSON as text
+  nextTurnPlayerId String
+  winnerPlayerId   String?
+  createdAt        DateTime @default(now())
+
+  match  Match   @relation(fields: [matchId], references: [id])
+  moves  Move[]
+}
+
+model Move {
+  id        String   @id @default(cuid())
+  gameId    String
+  playerId  String
+  position  Int
+  createdAt DateTime @default(now())
+
+  game   Game   @relation(fields: [gameId], references: [id])
+  player Player @relation(fields: [playerId], references: [id])
+}

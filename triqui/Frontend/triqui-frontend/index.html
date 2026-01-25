@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Triqui (Tic-Tac-Toe) - BO3</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Triqui (Tic-Tac-Toe) - BO3</h1>
+            <p>Juego de 2 jugadores en formato Best of 3</p>
+        </header>
+
+        <main>
+            <!-- Sección para crear partida -->
+            <section id="create-section" class="section">
+                <h2>Crear Nueva Partida</h2>
+                <div class="form-group">
+                    <label for="player1-name">Tu nombre:</label>
+                    <input type="text" id="player1-name" placeholder="Ingresa tu nombre">
+                </div>
+                <button id="create-game-btn" class="btn btn-primary">Crear Partida</button>
+                <div id="created-game-info" class="hidden">
+                    <p>Código de la sala: <span id="room-code"></span></p>
+                    <p>Eres el jugador: <span id="player-symbol"></span></p>
+                </div>
+            </section>
+
+            <!-- Sección para unirse a partida -->
+            <section id="join-section" class="section">
+                <h2>Unirse a Partida Existente</h2>
+                <div class="form-group">
+                    <label for="room-code-input">Código de la sala:</label>
+                    <input type="text" id="room-code-input" placeholder="XXXXXX">
+                </div>
+                <div class="form-group">
+                    <label for="player2-name">Tu nombre:</label>
+                    <input type="text" id="player2-name" placeholder="Ingresa tu nombre">
+                </div>
+                <button id="join-game-btn" class="btn btn-secondary">Unirse a Partida</button>
+            </section>
+
+            <!-- Sección del juego -->
+            <section id="game-section" class="section hidden">
+                <h2>Partida: <span id="current-room-code"></span></h2>
+                <div class="game-info">
+                    <p>Jugador actual: <span id="current-player"></span></p>
+                    <p>Tu símbolo: <span id="my-symbol"></span></p>
+                    <p>Juego #<span id="game-number">1</span></p>
+                </div>
+                
+                <div class="board-container">
+                    <div class="board" id="game-board">
+                        <div class="cell" data-position="0"></div>
+                        <div class="cell" data-position="1"></div>
+                        <div class="cell" data-position="2"></div>
+                        <div class="cell" data-position="3"></div>
+                        <div class="cell" data-position="4"></div>
+                        <div class="cell" data-position="5"></div>
+                        <div class="cell" data-position="6"></div>
+                        <div class="cell" data-position="7"></div>
+                        <div class="cell" data-position="8"></div>
+                    </div>
+                </div>
+                
+                <div id="game-status" class="status-message"></div>
+                <button id="refresh-btn" class="btn btn-refresh">Actualizar Estado</button>
+            </section>
+
+            <!-- Información de partida -->
+            <section id="match-info" class="section hidden">
+                <h2>Información de la Partida</h2>
+                <div id="players-info">
+                    <p>Jugador X: <span id="player-x-name"></span> - Victorias: <span id="player-x-wins">0</span></p>
+                    <p>Jugador O: <span id="player-o-name"></span> - Victorias: <span id="player-o-wins">0</span></p>
+                </div>
+                <div id="match-status">Estado: En progreso</div>
+            </section>
+        </main>
+
+        <div id="message-area" class="message-area hidden">
+            <p id="message-text"></p>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

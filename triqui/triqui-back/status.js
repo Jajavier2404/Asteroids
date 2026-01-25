@@ -1,0 +1,12 @@
+console.log("Triqui Backend - Ready to start!");
+console.log("Features implemented:");
+console.log("- BO3 (Best of 3) game format");
+console.log("- Room-based gameplay with 6-char codes");
+console.log("- Full game state persistence");
+console.log("- Win/draw detection");
+console.log("- Turn validation");
+console.log("- Transactional operations");
+console.log("- REST API endpoints");
+console.log("- Error handling & validation");
+console.log("");
+console.log("Run 'npm run dev' to start the server");
